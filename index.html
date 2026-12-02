@@ -124,7 +124,7 @@
 #welcome-screen{opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 #welcome-screen.show{opacity:1;pointer-events:auto;transform:translateY(0)}
 .welcome-divider{width:52px;height:1px;background:#d4eaf7;margin:14px auto}
-.bottom-nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;width:min(92vw,680px);display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 7px;border:1px solid rgba(212,234,247,.9);background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(30,58,95,.14);border-radius:22px;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+.bottom-nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;width:min(92vw,680px);display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 7px;border:1px solid rgba(212,234,247,.9);background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(30,58,95,.14);border-radius:22px;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
 .bottom-nav.show{opacity:1;pointer-events:auto}
 .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#718096;font-size:9px;font-weight:600;letter-spacing:.02em;padding:6px 4px;border-radius:15px;transition:.25s}
 .bottom-nav a i{font-size:14px}.bottom-nav a.active,.bottom-nav a:hover{color:#1e3a5f;background:#eef6fb}
@@ -1048,23 +1048,28 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
             window.open(url, '_blank', 'noopener');
         }
 
+        // Tangkap navigasi bawah pada fase capture agar klik pertama tidak
+        // diteruskan ke elemen/link lain di belakangnya (termasuk embed peta).
         document.addEventListener('click', function(e){
-            const link = e.target.closest('.bottom-nav a');
-            if(!link) return;
-            // Navigasi bawah hanya berpindah ke bagian di dalam undangan,
-            // bukan membuka tautan eksternal seperti Google Maps.
+            const link = e.target.closest && e.target.closest('#bottom-nav a');
+            if (!link) return;
             const href = link.getAttribute('href') || '';
-            if (href.startsWith('#')) {
-                e.preventDefault();
-                const target = document.getElementById(href.slice(1));
-                if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
-                if (window.history && window.history.replaceState) {
-                    window.history.replaceState(null, '', href);
-                }
+            if (!href.startsWith('#')) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
+            const target = document.getElementById(href.slice(1));
+            if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+
+            // Perbarui hash tanpa menghilangkan parameter undangan (?lokasi=...&to=...).
+            if (window.history && window.history.replaceState) {
+                const nextUrl = window.location.pathname + window.location.search + href;
+                window.history.replaceState(null, '', nextUrl);
             }
-            document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active'));
-            link.classList.add('active');
-        });
+            document.querySelectorAll('#bottom-nav a').forEach(a => a.classList.toggle('active', a === link));
+        }, true);
 
         function toggleLocationSelect() {
             const attendance = document.getElementById('guestAttendance').value;
