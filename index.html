@@ -427,6 +427,19 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
             border-radius: 24px !important;
             outline: 0 !important;
         }
+        /* Harmonisasi warna kartu rangkaian acara dengan latar undangan */
+        #events-grid > .event-card > .glass-card {
+            background: rgba(255,255,255,.88) !important;
+            background-image: none !important;
+            border: 1px solid rgba(174,202,219,.58) !important;
+            box-shadow: 0 10px 26px rgba(39,72,99,.075) !important;
+        }
+        .location-panel{background:rgba(255,255,255,.88);border:1px solid rgba(174,202,219,.58);border-radius:24px;box-shadow:0 10px 26px rgba(39,72,99,.075);overflow:hidden}
+        .location-map{width:100%;height:190px;border:0;display:block;background:#edf3f7}
+        .location-select{width:100%;padding:13px 15px;border-radius:14px;background:#fff;border:1px solid #d7e5ee;color:#29445d;font-size:13px;outline:none}
+        .location-nav-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#315b7b,#477f9e);color:#fff;font-size:13px;font-weight:700;letter-spacing:.01em;box-shadow:0 9px 22px rgba(49,91,123,.19);transition:transform .2s,box-shadow .2s}
+        .location-nav-btn:active{transform:scale(.985)}
+        @media(max-width:420px){.location-map{height:170px}}
 
 
         /* Final touch: translucent, non-gradient title card over the Home background photo */
@@ -671,6 +684,53 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
                 </div>
             </section>
 
+            <!-- HALAMAN LOKASI ACARA -->
+            <section id="lokasi" class="px-6 md:px-12 py-8 relative z-10 max-w-2xl mx-auto">
+                <div data-aos="fade-up" class="text-center mb-7">
+                    <p class="uppercase tracking-widest text-[10px] md:text-xs text-skyAccent font-semibold">Panduan Lokasi</p>
+                    <h2 class="font-serif text-2xl md:text-3xl font-bold text-skyDeep mt-1">Lokasi Acara</h2>
+                    <div class="event-section-title"></div>
+                </div>
+
+                <div class="space-y-5">
+                    <article class="location-panel card-mojokerto" data-aos="fade-up">
+                        <div class="p-4 md:p-5">
+                            <div class="flex items-center justify-between gap-3 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-skyDeep">Mojokerto</h3>
+                                <span class="text-[10px] font-semibold tracking-wide text-skyAccent">28 DESEMBER 2026</span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700">Kediaman keluarga Ayu</p>
+                            <p class="text-xs text-slate-500 mt-1">Mojopilang, Kemlagi, Mojokerto</p>
+                        </div>
+                        <iframe class="location-map" title="Peta lokasi acara Mojokerto" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mojopilang%2C%20Kemlagi%2C%20Mojokerto%2C%20Jawa%20Timur&output=embed"></iframe>
+                    </article>
+
+                    <article class="location-panel card-jombang" data-aos="fade-up">
+                        <div class="p-4 md:p-5">
+                            <div class="flex items-center justify-between gap-3 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-skyDeep">Jombang</h3>
+                                <span class="text-[10px] font-semibold tracking-wide text-skyAccent">29 DESEMBER 2026</span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700">Kediaman keluarga Abdu</p>
+                            <p class="text-xs text-slate-500 mt-1">Bandung, Diwek, Jombang</p>
+                        </div>
+                        <iframe class="location-map" title="Peta lokasi acara Jombang" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bandung%2C%20Diwek%2C%20Jombang%2C%20Jawa%20Timur&output=embed"></iframe>
+                    </article>
+                </div>
+
+                <div class="mt-6 p-4 md:p-5 rounded-3xl text-center" style="background:rgba(239,247,251,.82);border:1px solid rgba(174,202,219,.55)">
+                    <p class="text-xs text-slate-600 mb-3">Pilih tujuan untuk membuka petunjuk arah melalui Google Maps.</p>
+                    <select id="locationNavigationChoice" class="location-select mb-3" aria-label="Pilih lokasi tujuan">
+                        <option value="mojokerto">Mojokerto — Kediaman keluarga Ayu</option>
+                        <option value="jombang">Jombang — Kediaman keluarga Abdu</option>
+                    </select>
+                    <button type="button" class="location-nav-btn" onclick="startLocationNavigation()">
+                        <i class="fas fa-diamond-turn-right" aria-hidden="true"></i>
+                        <span>Pilih Lokasi &amp; Mulai Navigasi</span>
+                    </button>
+                </div>
+            </section>
+
             <!-- RSVP & WISHES SECTION -->
             <section id="rsvp" class="px-6 md:px-12 py-8 relative z-10 max-w-2xl mx-auto">
                 <div data-aos="fade-up" data-aos-duration="1000" class="glass-card p-6 md:p-8 rounded-3xl space-y-4">
@@ -764,6 +824,7 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
             <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi undangan">
                 <a href="#top" data-nav="home"><i class="fas fa-house"></i><span>Home</span></a>
                 <a href="#acara" data-nav="acara"><i class="far fa-calendar-days"></i><span>Acara</span></a>
+                <a href="#lokasi" data-nav="lokasi"><i class="fas fa-map-location-dot"></i><span>Lokasi</span></a>
                 <a href="#mempelai" data-nav="mempelai"><i class="fas fa-heart"></i><span>Mempelai</span></a>
                 <a href="#rsvp" data-nav="rsvp"><i class="far fa-envelope"></i><span>RSVP</span></a>
             </nav>
@@ -806,6 +867,9 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
             const allJ = document.querySelectorAll('.card-jombang');
             const showM = ['moker','mojokerto','ayu'].includes(mode);
             const showJ = ['jombang','abdu'].includes(mode);
+            const navChoice = document.getElementById('locationNavigationChoice');
+            if (navChoice && showM) navChoice.value = 'mojokerto';
+            if (navChoice && showJ) navChoice.value = 'jombang';
             if (showM) {
                 if (coverDate) coverDate.innerText = 'SENIN · 28 DESEMBER 2026';
                 if (coverLocation) coverLocation.innerText = 'MOJOKERTO';
@@ -823,6 +887,16 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
                 allM.forEach(el => el.style.display='none'); allJ.forEach(el => el.style.display='block');
                 if (guestLocation) guestLocation.innerHTML = '<option value="Jombang (29 Des)">Jombang (29 Des)</option>';
             }
+        }
+
+        function startLocationNavigation() {
+            const choice = document.getElementById('locationNavigationChoice');
+            const destinations = {
+                mojokerto: 'https://maps.app.goo.gl/mpitW5QYpSGeCHZr5',
+                jombang: 'https://maps.app.goo.gl/NvcCmEFCkx2ajhBC6'
+            };
+            const destination = destinations[choice ? choice.value : 'mojokerto'];
+            if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
         }
 
         function detectUrlParams() {
@@ -1140,7 +1214,7 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
 
         loadWishes();
         window.addEventListener('scroll', () => {
-            const ids=[['top','home'],['acara','acara'],['mempelai','mempelai'],['rsvp','rsvp']];
+            const ids=[['top','home'],['acara','acara'],['lokasi','lokasi'],['mempelai','mempelai'],['rsvp','rsvp']];
             let current='home';
             ids.forEach(([id,key])=>{ const el=document.getElementById(id); if(el && window.scrollY+180>=el.offsetTop) current=key; });
             document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===current));
