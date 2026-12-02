@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- AOS CSS Animation -->
@@ -43,7 +43,7 @@
                         skyAccent: '#70a9c7',
                         skyDeep: '#1e3a5f',
                         goldSoft: '#d4af37',
-                        warmBg: '#f3f8fa',
+                        warmBg: '#fcfbfa',
                         warmCard: '#ffffff'
                     },
                     fontFamily: {
@@ -63,11 +63,10 @@
             border: 1px solid rgba(212, 234, 247, 0.6);
         }
         .bg-pattern {
-            background-color: #f3f8fa;
-            background-image: radial-gradient(rgba(112,169,199,.18) 0.75px, transparent 0.75px), radial-gradient(rgba(212,175,55,.08) 0.75px, #f3f8fa 0.75px);
+            background-color: #fcfbfa;
+            background-image: radial-gradient(#d4eaf7 0.75px, transparent 0.75px), radial-gradient(#d4eaf7 0.75px, #fcfbfa 0.75px);
             background-size: 30px 30px;
             background-position: 0 0, 15px 15px;
-            background-attachment: fixed;
         }
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -132,15 +131,6 @@
 .event-card{overflow:hidden}.event-card .event-photo{height:290px;border-radius:22px;overflow:hidden;margin:-1px -1px 16px;position:relative;background:#e8eef2}.event-card .event-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}.event-card:hover .event-photo img{transform:scale(1.035)}
 .event-badge{position:absolute;left:14px;top:14px;z-index:2;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.9);color:#1e3a5f;font-size:9px;font-weight:700;letter-spacing:.05em;box-shadow:0 5px 16px rgba(30,58,95,.12)}
 .event-section-title{position:relative;padding-top:8px}.event-section-title:after{content:'';display:block;width:50px;height:2px;background:#d4eaf7;margin:10px auto 0}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden}
-.bottom-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom));}
-.bottom-nav a:focus-visible{outline:2px solid #70a9c7;outline-offset:2px}
-.event-card .event-caption{padding:0 4px 2px}
-#wishesList{scrollbar-width:thin;scrollbar-color:rgba(112,169,199,.45) transparent}
-#wishesList::-webkit-scrollbar{width:5px}
-#wishesList::-webkit-scrollbar-thumb{background:rgba(112,169,199,.45);border-radius:999px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-float,.animate-glow,.petal{animation:none!important}.event-card .event-photo img{transition:none!important}}
 @media(max-width:420px){.bottom-nav{bottom:9px;border-radius:19px}.bottom-nav a{font-size:8px}.event-card .event-photo{height:250px}}
 
 
@@ -154,6 +144,32 @@ body{overflow-x:hidden}
 .couple-nickname{font-family:"Sacramento",cursive!important;font-size:1.35rem!important;letter-spacing:.04em!important}
 @media(max-width:480px){.welcome-fullscreen>.glass-card{min-height:82svh;padding:30px 20px}.welcome-fullscreen{padding-left:16px!important;padding-right:16px!important}.couple-name{font-size:1.55rem!important}}
 body.welcome-lock{overflow:hidden!important}
+
+/* FIX: pastikan tombol Buka Undangan selalu berada di dalam viewport mobile */
+#cover-screen > .relative.z-10{
+    height:100dvh !important;
+    min-height:100dvh !important;
+    max-height:100dvh !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+}
+#cover-screen .open-prev-btn{
+    position:relative;
+    z-index:20;
+    flex-shrink:0;
+    min-height:52px;
+}
+@media(max-width:640px){
+    #cover-screen > .relative.z-10{
+        padding-top:24px !important;
+        padding-bottom:calc(18px + env(safe-area-inset-bottom)) !important;
+        padding-left:20px !important;
+        padding-right:20px !important;
+    }
+    #cover-screen .my-auto{padding-top:18px !important;padding-bottom:18px !important;}
+    #cover-screen .max-w-sm{padding-bottom:0 !important;}
+    #cover-screen .max-w-sm h3{margin-bottom:12px !important;}
+}
 
         /* === Couple cards: richer border aligned with the sky + gold theme === */
         .couple-card {
@@ -360,13 +376,16 @@ body.welcome-lock{overflow:hidden!important}
             <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#183451]/65 via-[#183451]/25 to-[#0e2439]/95"></div>
             <div class="absolute inset-0 z-0 bg-black/10"></div>
 
-            <div class="relative z-10 min-h-screen flex flex-col justify-between px-7 py-9 md:px-12 md:py-12 text-center text-white">
+            <div class="relative z-10 h-[100dvh] min-h-0 max-h-[100dvh] flex flex-col justify-between px-7 py-7 md:px-12 md:py-10 text-center text-white">
                 <div class="pt-2 md:pt-5">
+                    <div class="inline-flex items-center justify-center min-w-[205px] md:min-w-[230px] h-[68px] md:h-[74px] px-7 rounded-full border border-white/35 bg-white/10 backdrop-blur-md shadow-2xl">
+                        <span class="font-serif text-xl md:text-2xl tracking-[.16em] font-semibold">A <span class="text-[#d4af37] text-base md:text-lg">&amp;</span> A</span>
+                    </div>
                     <p class="uppercase tracking-[.28em] text-[10px] md:text-xs text-[#e5d2a5] mt-5">Walimatul 'Ursy</p>
                 </div>
 
                 <div class="my-auto py-10">
-                    <p class="font-serif italic text-base md:text-xl text-[#d8e8ef] mb-2">Undangan Pernikahan Kami</p>
+                    <p class="font-serif italic text-base md:text-xl text-[#d8e8ef] mb-2">Pernikahan Putra-Putri Kami</p>
                     <h1 class="font-aesthetic text-6xl md:text-8xl leading-none text-white drop-shadow-lg">Abdu &amp; Ayu</h1>
                     <p id="cover-date" class="uppercase tracking-[.18em] text-[10px] md:text-xs text-[#e5d2a5] mt-6">SENIN · 28 DESEMBER 2026</p>
                     <p id="cover-location" class="text-[9px] md:text-[10px] tracking-[.24em] text-[#cbdde7] mt-2">MOJOKERTO</p>
@@ -506,7 +525,7 @@ body.welcome-lock{overflow:hidden!important}
             </section>
 
             <!-- RANGKAIAN ACARA -->
-            <section id="acara" class="px-6 md:px-12 py-9 relative z-10 bg-[#eaf3f7]/70">
+            <section id="acara" class="px-6 md:px-12 py-8 relative z-10">
                 <div data-aos="fade-up" class="text-center mb-7">
                     <p class="uppercase tracking-widest text-[10px] md:text-xs text-skyAccent font-semibold">Rangkaian Acara</p>
                     <h2 class="font-serif text-2xl md:text-3xl font-bold text-skyDeep mt-1">Waktu & Lokasi</h2>
@@ -563,11 +582,11 @@ body.welcome-lock{overflow:hidden!important}
             </section>
 
             <!-- RSVP & WISHES SECTION -->
-            <section id="rsvp" class="px-6 md:px-12 py-9 relative z-10 max-w-2xl mx-auto bg-[#eaf3f7]/45">
+            <section id="rsvp" class="px-6 md:px-12 py-8 relative z-10 max-w-2xl mx-auto">
                 <div data-aos="fade-up" data-aos-duration="1000" class="glass-card p-6 md:p-8 rounded-3xl space-y-4">
                     <div class="text-center">
                         <h3 class="font-serif text-lg md:text-xl font-bold text-skyDeep">Konfirmasi Kehadiran & Doa Restu</h3>
-                        <p class="text-xs md:text-sm text-slate-500 font-light mt-1">Berikan konfirmasi kehadiran serta doa terbaik untuk pernikahan kami</p>
+                        <p class="text-xs md:text-sm text-slate-500 font-light mt-1">Berikan konfirmasi kehadiran serta doa terbaik untuk putra-putri kami</p>
                     </div>
 
                     <form id="rsvpForm" onsubmit="handleRSVP(event)" class="space-y-3 pt-2">
@@ -597,7 +616,7 @@ body.welcome-lock{overflow:hidden!important}
 
                         <div>
                             <label class="block text-[11px] md:text-xs font-semibold text-skyDeep mb-1">Ucapan & Doa Restu</label>
-                            <textarea id="guestMessage" required rows="3" placeholder="Tuliskan ucapan & doa terbaik untuk kami..." class="w-full px-4 py-3 rounded-xl bg-white border border-skySoft text-xs md:text-sm focus:outline-none focus:border-skyAccent text-skyDeep placeholder-slate-400"></textarea>
+                            <textarea id="guestMessage" required rows="3" placeholder="Tuliskan ucapan & doa untuk kedua mempelai..." class="w-full px-4 py-3 rounded-xl bg-white border border-skySoft text-xs md:text-sm focus:outline-none focus:border-skyAccent text-skyDeep placeholder-slate-400"></textarea>
                         </div>
 
                         <button type="submit" id="submitBtn" class="w-full py-3 md:py-3.5 rounded-xl bg-skyAccent text-white font-medium text-xs md:text-sm shadow-md hover:bg-skyAccent/90 active:scale-95 transition-all flex items-center justify-center gap-2">
@@ -606,49 +625,50 @@ body.welcome-lock{overflow:hidden!important}
                     </form>
 
                     <!-- WISHES DISPLAY LIST -->
-                    <div id="wishesList" class="space-y-3 pt-4 max-h-72 overflow-y-auto"></div>
-                </div>
-            </section>
-
-            <!-- CLOSING PRAYER & HOPE SECTION -->
-            <section class="px-6 md:px-12 py-12 relative z-10 max-w-3xl mx-auto">
-                <div data-aos="fade-up" data-aos-duration="1000" class="relative overflow-hidden rounded-[2rem] border border-[#c9dfe9] bg-gradient-to-br from-white via-[#f7fbfd] to-[#edf6fa] shadow-[0_18px_55px_rgba(30,58,95,.08)]">
-                    <div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-[#dceef5]/60 blur-2xl"></div>
-                    <div class="absolute -bottom-24 -left-20 w-48 h-48 rounded-full bg-[#f3e7c8]/40 blur-3xl"></div>
-                    <div class="relative px-7 py-10 md:px-12 md:py-12 text-center">
-                        <div class="flex items-center justify-center gap-3 mb-5">
-                            <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#c9a94a]"></span>
-                            <span class="w-9 h-9 rounded-full border border-[#d4af37]/55 bg-white flex items-center justify-center text-[#c49a2c] shadow-sm"><i class="fas fa-hands-praying text-xs"></i></span>
-                            <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#c9a94a]"></span>
-                        </div>
-                        <p class="text-[10px] uppercase tracking-[.28em] text-[#8a6b24] font-semibold mb-2">A Prayer for Our Journey</p>
-                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-skyDeep">Doa &amp; Harapan</h3>
-                        <div class="mx-auto mt-5 mb-7 w-12 h-px bg-[#d4af37]/60"></div>
-
-                        <div class="max-w-xl mx-auto space-y-5 text-sm md:text-[15px] leading-[1.9] text-slate-600 font-light">
-                            <p>Semoga pernikahan ini menjadi awal dari perjalanan panjang yang dipenuhi ketenteraman, kasih sayang, dan keberkahan.</p>
-                            <p>Semoga Allah senantiasa menyatukan hati kami dalam kebaikan, menguatkan langkah kami dalam menjalani setiap keadaan, serta menjadikan rumah tangga kami sebagai tempat tumbuhnya cinta, keteduhan, dan ketakwaan.</p>
-                            <p>Mohon doa restu agar kami senantiasa menjadi pasangan yang saling menjaga, saling menguatkan, dan bersama-sama menapaki kehidupan dalam cinta serta menuju ridha-Nya.</p>
-                        </div>
-
-                        <div class="mt-8 pt-7 border-t border-[#c9dfe9]/80">
-                            <p class="font-serif italic text-base md:text-lg text-skyDeep leading-relaxed">“Barakallahu lakuma wa baraka ‘alaikuma wa jama’a bainakuma fii khair.”</p>
-                            <p class="text-[11px] md:text-xs text-slate-500 font-light mt-2">Semoga Allah memberkahi kalian berdua dan mempersatukan kalian dalam kebaikan.</p>
-                        </div>
-
-                        <div class="mt-8">
-                            <p class="text-[10px] uppercase tracking-[.22em] text-slate-400">Dengan penuh syukur</p>
-                            <p class="font-aesthetic text-4xl md:text-5xl text-skyDeep mt-2">Abdu &amp; Ayu</p>
+                    <div id="wishesList" class="space-y-3 pt-4 max-h-72 overflow-y-auto">
+                        <div class="bg-white/80 p-3 rounded-xl border border-skySoft/40 text-xs md:text-sm">
+                            <span class="font-semibold text-skyDeep">Keluarga Besar</span>
+                            <p class="text-slate-600 font-light text-[11px] md:text-xs mt-1">Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Selamat menempuh hidup baru untuk Abdu & Ayu!</p>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- CLOSING PRAYER & HOPE SECTION (SELARAS DENGAN ORANG TUA MENGUNDANG) -->
+            <section class="px-6 md:px-12 py-8 relative z-10 max-w-2xl mx-auto">
+                <div data-aos="fade-up" data-aos-duration="1000" class="glass-card p-6 md:p-8 rounded-3xl text-center space-y-4 border border-skySoft/60 shadow-sm relative overflow-hidden">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-skyWarm flex items-center justify-center text-goldSoft">
+                        <i class="fas fa-hands-praying"></i>
+                    </div>
+                    
+                    <h3 class="font-serif text-lg md:text-xl font-bold text-skyDeep">Doa & Harapan</h3>
+                    
+                    <p class="text-xs md:text-sm text-slate-600 font-light leading-relaxed">
+                        Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i untuk putra-putri kami dalam mengawali kehidupan rumah tangga yang <span class="font-medium text-skyDeep">Sakinah, Mawaddah, Warahmah</span>, kami sekeluarga mengucapkan terima kasih yang sebesar-besarnya.
+                    </p>
+
+                    <div class="pt-2 pb-1">
+                        <p class="font-serif italic text-sm md:text-base text-skyDeep font-medium">
+                            "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair"
+                        </p>
+                        <p class="text-[11px] md:text-xs text-slate-500 font-light mt-1">
+                            (Semoga Allah memberkahi kalian berdua di waktu bahagia dan memberkahi kalian di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan)
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-skySoft/50">
+                        <p class="text-xs text-slate-500 font-light mb-1">Wassalamu’alaikum Wr. Wb.</p>
+                        <p class="text-[11px] text-slate-400 font-light">Kami yang berbahagia,</p>
+                        <p class="font-serif text-sm md:text-base font-semibold text-skyDeep mt-1">Kel. Bapak Abdun Nasyid & Kel. Bapak Budi Santoso</p>
+                    </div>
+                </div>
+            </section>
+
             <!-- FOOTER -->
-            <footer class="px-6 py-12 text-center space-y-4 relative z-10 bg-[#1e3a5f] mt-4">
+            <footer class="px-6 py-10 text-center space-y-4 relative z-10">
                 <div class="w-8 md:w-12 h-0.5 bg-skySoft mx-auto"></div>
-                <p class="font-aesthetic text-3xl md:text-4xl text-white">Abdu & Ayu</p>
-                <p class="text-[10px] md:text-xs text-white/70 font-light uppercase tracking-widest">Terima Kasih Atas Kehadiran & Doa Restunya</p>
+                <p class="font-aesthetic text-3xl md:text-4xl text-skyDeep">Abdu & Ayu</p>
+                <p class="text-[10px] md:text-xs text-slate-400 font-light uppercase tracking-widest">Terima Kasih Atas Kehadiran & Doa Restunya</p>
             </footer>
 
             <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi undangan">
@@ -669,7 +689,6 @@ body.welcome-lock{overflow:hidden!important}
         const audio = document.getElementById('wedding-audio');
         let isPlaying = false;
         let countdownTarget = new Date(2026, 11, 28, 8, 0, 0).getTime();
-
         const countdownTitle = document.getElementById('countdown-title');
         if (countdownTitle) countdownTitle.innerText = 'Menuju Akad Nikah';
 
@@ -909,32 +928,51 @@ body.welcome-lock{overflow:hidden!important}
 
         function loadWishes() {
             if (!SCRIPT_URL || SCRIPT_URL === "GANTI_DENGAN_URL_GOOGLE_SCRIPT_KAMU") return;
-            fetch(SCRIPT_URL)
-                .then(res => res.json())
-                .then(raw => {
-                    const wishesList = document.getElementById('wishesList');
-                    if (!wishesList) return;
-                    const data = Array.isArray(raw) ? raw : (Array.isArray(raw.data) ? raw.data : (Array.isArray(raw.values) ? raw.values : []));
+            const wishesList = document.getElementById('wishesList');
+            if (!wishesList) return;
+
+            fetch(SCRIPT_URL + '?t=' + Date.now(), { cache: 'no-store' })
+                .then(res => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(payload => {
+                    const data = Array.isArray(payload) ? payload
+                        : Array.isArray(payload.data) ? payload.data
+                        : Array.isArray(payload.rows) ? payload.rows
+                        : [];
+
                     wishesList.innerHTML = '';
+                    if (!data.length) {
+                        wishesList.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">Belum ada ucapan. Jadilah yang pertama memberikan doa restu.</div>';
+                        return;
+                    }
+
                     data.slice().reverse().forEach(item => {
-                        const name = item.name ?? item.nama ?? item.Nama ?? item['Nama Lengkap'] ?? 'Tamu Undangan';
-                        const attendance = item.attendance ?? item.kehadiran ?? item.Kehadiran ?? 'Hadir';
-                        const location = item.location ?? item.lokasi ?? item.Lokasi ?? '';
-                        const message = item.message ?? item.pesan ?? item.ucapan ?? item.Ucapan ?? item['Ucapan & Doa Restu'] ?? '';
+                        const name = item.name ?? item.nama ?? item.Name ?? item.Nama ?? '';
+                        const attendance = item.attendance ?? item.kehadiran ?? item.Attendance ?? item.Kehadiran ?? '';
+                        const location = item.location ?? item.lokasi ?? item.Location ?? item.Lokasi ?? '';
+                        const message = item.message ?? item.ucapan ?? item.pesan ?? item.Message ?? item.Ucapan ?? item.Pesan ?? '';
+                        if (!name && !message) return;
+
                         const wishCard = document.createElement('div');
-                        wishCard.className = 'bg-white/85 p-3.5 rounded-xl border border-skySoft/40 text-xs md:text-sm transition-all mb-2';
+                        wishCard.className = 'bg-white/80 p-3.5 rounded-xl border border-skySoft/40 text-xs md:text-sm transition-all mb-2';
                         const badgeColor = attendance === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
                         const locationText = (attendance === 'Hadir' && location) ? ` • ${location}` : '';
+
                         wishCard.innerHTML = `
-                            <div class="flex items-center justify-between mb-1 gap-2">
+                            <div class="flex items-center justify-between mb-1">
                                 <span class="font-semibold text-skyDeep">${escapeHtml(String(name))}</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeColor} font-medium whitespace-nowrap">${escapeHtml(String(attendance))}${escapeHtml(locationText)}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeColor} font-medium">${escapeHtml(String(attendance))}${escapeHtml(String(locationText))}</span>
                             </div>
-                            <p class="text-slate-600 font-light text-[11px] md:text-xs mt-1">${escapeHtml(String(message))}</p>`;
+                            <p class="text-slate-600 font-light text-[11px] md:text-xs mt-1">${escapeHtml(String(message))}</p>
+                        `;
                         wishesList.appendChild(wishCard);
                     });
                 })
-                .catch(err => console.log("Gagal memuat ucapan:", err));
+                .catch(err => {
+                    console.log("Gagal memuat ucapan:", err);
+                });
         }
 
         function showSubmitFeedback(btn) {
@@ -1013,14 +1051,12 @@ body.welcome-lock{overflow:hidden!important}
         }
 
         loadWishes();
-        window.dispatchEvent(new Event('scroll'));
         window.addEventListener('scroll', () => {
             const ids=[['top','home'],['acara','acara'],['mempelai','mempelai'],['rsvp','rsvp']];
             let current='home';
             ids.forEach(([id,key])=>{ const el=document.getElementById(id); if(el && window.scrollY+180>=el.offsetTop) current=key; });
             document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===current));
         }, {passive:true});
-        // Final polish: V2 layout preserved; only safety, responsiveness and UI finishing applied.
     </script>
 </body>
-</html>
+    </html>
