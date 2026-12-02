@@ -1051,6 +1051,17 @@ body.overflow-y-hidden #music-container,body.welcome-lock #music-container{displ
         document.addEventListener('click', function(e){
             const link = e.target.closest('.bottom-nav a');
             if(!link) return;
+            // Navigasi bawah hanya berpindah ke bagian di dalam undangan,
+            // bukan membuka tautan eksternal seperti Google Maps.
+            const href = link.getAttribute('href') || '';
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.getElementById(href.slice(1));
+                if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', href);
+                }
+            }
             document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active'));
             link.classList.add('active');
         });
