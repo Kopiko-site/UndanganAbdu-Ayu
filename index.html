@@ -346,6 +346,18 @@ body.welcome-lock{overflow:hidden!important}
             .couple-profile { padding:30px 22px 27px; }
         }
 
+/* === Final aesthetic refinement: wishes + opening music === */
+.wish-card{position:relative;overflow:hidden;padding:16px 16px 15px;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,250,.88))!important;border:1px solid rgba(184,217,232,.78)!important;box-shadow:0 10px 28px rgba(30,58,95,.07),inset 0 1px 0 rgba(255,255,255,.9);margin-bottom:10px!important}
+.wish-card:before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:99px;background:linear-gradient(180deg,#d4af37,#70a9c7);opacity:.8}
+.wish-card:after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;right:-45px;top:-45px;background:rgba(212,234,247,.34);filter:blur(2px);pointer-events:none}
+.wish-card .wish-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.wish-card .wish-name{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:600;color:#1e3a5f}
+.wish-card .wish-badge{font-size:9px;padding:5px 9px;border-radius:999px;background:#eef6fb;color:#527d98;border:1px solid rgba(112,169,199,.18);white-space:nowrap}
+.wish-card .wish-message{position:relative;z-index:1;color:#64748b;font-size:11px;line-height:1.75;font-weight:300;padding-left:2px}
+#music-container{z-index:70!important}
+body:not(.welcome-lock) #music-container{position:fixed!important;top:18px!important;right:18px!important;bottom:auto!important}
+body.welcome-lock #music-container{position:fixed!important;bottom:24px!important;right:24px!important;top:auto!important}
+@media(max-width:640px){body:not(.welcome-lock) #music-container{top:14px!important;right:14px!important}body.welcome-lock #music-container{bottom:18px!important;right:14px!important}.open-prev-btn{margin-bottom:4px!important}}
     </style>
 </head>
 <body class="font-sans text-skyDeep bg-warmBg antialiased selection:bg-skySoft selection:text-skyDeep overflow-x-hidden overflow-y-hidden">
@@ -636,30 +648,33 @@ body.welcome-lock{overflow:hidden!important}
 
             <!-- CLOSING PRAYER & HOPE SECTION (SELARAS DENGAN ORANG TUA MENGUNDANG) -->
             <section class="px-6 md:px-12 py-8 relative z-10 max-w-2xl mx-auto">
-                <div data-aos="fade-up" data-aos-duration="1000" class="glass-card p-6 md:p-8 rounded-3xl text-center space-y-4 border border-skySoft/60 shadow-sm relative overflow-hidden">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-skyWarm flex items-center justify-center text-goldSoft">
-                        <i class="fas fa-hands-praying"></i>
+                <div data-aos="fade-up" data-aos-duration="1000" class="relative overflow-hidden rounded-[2rem] border border-skySoft/70 bg-gradient-to-br from-white via-white to-[#edf6fa] p-7 md:p-10 text-center shadow-[0_18px_50px_rgba(55,103,125,0.10)]">
+                    <div class="absolute -top-20 -right-20 h-40 w-40 rounded-full bg-skyWarm/30 blur-3xl"></div>
+                    <div class="absolute -bottom-24 -left-20 h-44 w-44 rounded-full bg-[#d4af37]/10 blur-3xl"></div>
+                    <div class="relative mx-auto mb-5 flex items-center justify-center">
+                        <span class="absolute h-12 w-12 rounded-full border border-[#d4af37]/35"></span>
+                        <span class="absolute h-9 w-9 rounded-full border border-skySoft/70"></span>
+                        <span class="relative text-[#b9952e] text-lg">✦</span>
                     </div>
-                    
-                    <h3 class="font-serif text-lg md:text-xl font-bold text-skyDeep">Doa & Harapan</h3>
-                    
-                    <p class="text-xs md:text-sm text-slate-600 font-light leading-relaxed">
-                        Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i untuk putra-putri kami dalam mengawali kehidupan rumah tangga yang <span class="font-medium text-skyDeep">Sakinah, Mawaddah, Warahmah</span>, kami sekeluarga mengucapkan terima kasih yang sebesar-besarnya.
-                    </p>
-
-                    <div class="pt-2 pb-1">
-                        <p class="font-serif italic text-sm md:text-base text-skyDeep font-medium">
-                            "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair"
-                        </p>
-                        <p class="text-[11px] md:text-xs text-slate-500 font-light mt-1">
-                            (Semoga Allah memberkahi kalian berdua di waktu bahagia dan memberkahi kalian di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan)
-                        </p>
-                    </div>
-
-                    <div class="pt-3 border-t border-skySoft/50">
-                        <p class="text-xs text-slate-500 font-light mb-1">Wassalamu’alaikum Wr. Wb.</p>
-                        <p class="text-[11px] text-slate-400 font-light">Kami yang berbahagia,</p>
-                        <p class="font-serif text-sm md:text-base font-semibold text-skyDeep mt-1">Kel. Bapak Abdun Nasyid & Kel. Bapak Budi Santoso</p>
+                    <div class="relative">
+                        <p class="text-[10px] md:text-xs uppercase tracking-[0.28em] text-[#b9952e] font-medium mb-2">A Prayer for Our Journey</p>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-skyDeep">Doa & Harapan</h3>
+                        <div class="my-5 flex items-center justify-center gap-3 text-[#b9952e]">
+                            <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#d4af37]/60"></span><span class="text-xs">✦</span><span class="h-px w-12 bg-gradient-to-l from-transparent to-[#d4af37]/60"></span>
+                        </div>
+                        <div class="space-y-3 text-[13px] md:text-sm text-slate-600 font-light leading-7 max-w-xl mx-auto">
+                            <p>Semoga pernikahan ini menjadi awal dari perjalanan panjang yang dipenuhi ketenteraman, kasih sayang, dan keberkahan.</p>
+                            <p>Semoga Allah senantiasa menyatukan hati kami dalam kebaikan, menguatkan langkah kami dalam menjalani setiap keadaan, serta menjadikan rumah tangga kami sebagai tempat tumbuhnya cinta, keteduhan, dan ketakwaan.</p>
+                            <p>Mohon doa restu agar kami senantiasa menjadi pasangan yang saling menjaga, saling menguatkan, dan bersama-sama menapaki kehidupan dalam cinta serta menuju ridha-Nya.</p>
+                        </div>
+                        <div class="my-6 rounded-2xl border border-[#d4af37]/25 bg-white/65 px-5 py-5 shadow-sm">
+                            <p class="font-serif text-lg md:text-xl text-skyDeep leading-relaxed">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+                            <p class="mt-2 text-[11px] md:text-xs text-slate-500 font-light leading-relaxed">Semoga Allah memberkahimu, melimpahkan keberkahan atasmu, dan menyatukan kalian berdua dalam kebaikan.</p>
+                        </div>
+                        <div class="pt-2">
+                            <p class="font-serif italic text-sm text-slate-500">Dengan penuh syukur</p>
+                            <p class="font-serif text-xl md:text-2xl font-semibold text-skyDeep mt-1">Abdu & Ayu</p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -956,16 +971,16 @@ body.welcome-lock{overflow:hidden!important}
                         if (!name && !message) return;
 
                         const wishCard = document.createElement('div');
-                        wishCard.className = 'bg-white/80 p-3.5 rounded-xl border border-skySoft/40 text-xs md:text-sm transition-all mb-2';
+                        wishCard.className = 'wish-card text-xs md:text-sm transition-all';
                         const badgeColor = attendance === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
                         const locationText = (attendance === 'Hadir' && location) ? ` • ${location}` : '';
 
                         wishCard.innerHTML = `
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="font-semibold text-skyDeep">${escapeHtml(String(name))}</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeColor} font-medium">${escapeHtml(String(attendance))}${escapeHtml(String(locationText))}</span>
+                            <div class="wish-head">
+                                <span class="wish-name">${escapeHtml(String(name))}</span>
+                                <span class="wish-badge">${escapeHtml(String(attendance))}${escapeHtml(String(locationText))}</span>
                             </div>
-                            <p class="text-slate-600 font-light text-[11px] md:text-xs mt-1">${escapeHtml(String(message))}</p>
+                            <p class="wish-message">${escapeHtml(String(message))}</p>
                         `;
                         wishesList.appendChild(wishCard);
                     });
@@ -1020,16 +1035,16 @@ body.welcome-lock{overflow:hidden!important}
                 showSubmitFeedback(btn);
                 const wishesList = document.getElementById('wishesList');
                 const wishCard = document.createElement('div');
-                wishCard.className = 'bg-white/80 p-3.5 rounded-xl border border-skySoft/40 text-xs md:text-sm transition-all mb-2';
+                wishCard.className = 'wish-card text-xs md:text-sm transition-all';
                 let badgeColor = attendance === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
                 let locationText = (attendance === 'Hadir' && location) ? ` • ${location}` : '';
 
                 wishCard.innerHTML = `
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="font-semibold text-skyDeep">${escapeHtml(name)}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeColor} font-medium">${escapeHtml(attendance)}${escapeHtml(locationText)}</span>
+                    <div class="wish-head">
+                        <span class="wish-name">${escapeHtml(name)}</span>
+                        <span class="wish-badge">${escapeHtml(attendance)}${escapeHtml(locationText)}</span>
                     </div>
-                    <p class="text-slate-600 font-light text-[11px] md:text-xs mt-1">${escapeHtml(message)}</p>
+                    <p class="wish-message">${escapeHtml(message)}</p>
                 `;
                 wishesList.prepend(wishCard);
                 document.getElementById('guestName').value = '';
@@ -1059,4 +1074,4 @@ body.welcome-lock{overflow:hidden!important}
         }, {passive:true});
     </script>
 </body>
-    </html>
+</html>
